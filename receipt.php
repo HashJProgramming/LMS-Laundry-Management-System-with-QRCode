@@ -267,7 +267,7 @@ foreach($result as $row){
                 var qr = new QRious({
                         element: document.getElementById('qr-code-basket'),
                         size: 350,
-                        value: '<?php echo $get_tracking_url; ?>'
+                        value: 'id=17'
                     });
                 })();
             

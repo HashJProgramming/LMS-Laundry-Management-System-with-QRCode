@@ -1,11 +1,22 @@
 <?php
-include_once 'functions/connection.php';
-$sql = 'SELECT l.status, l.id AS laundry_id, l.kilo, p.price, p.name, p.unit, t.id, t.customer_id, t.total, l.created_at, c.fullname, ROW_NUMBER() OVER (ORDER BY status DESC, kilo ASC) AS queue_number 
+if (isset($_GET['id'])) {
+    $id = $_GET['id'];
+    $sql = "SELECT l.status, l.id AS laundry_id, l.kilo, p.price, p.name, p.unit, t.id, t.customer_id, t.total, l.created_at, c.fullname, ROW_NUMBER() OVER (ORDER BY status DESC, kilo ASC) AS queue_number 
+        FROM laundry AS l
+        JOIN prices AS p ON l.type = p.id
+        JOIN transactions AS t ON l.transaction_id = t.id
+        JOIN customers AS c ON t.customer_id = c.id
+        WHERE l.transaction_id = '$id' AND l.status >= 0 AND l.status < 4";
+} else {
+    $sql = 'SELECT l.status, l.id AS laundry_id, l.kilo, p.price, p.name, p.unit, t.id, t.customer_id, t.total, l.created_at, c.fullname, ROW_NUMBER() OVER (ORDER BY status DESC, kilo ASC) AS queue_number 
         FROM laundry AS l
         JOIN prices AS p ON l.type = p.id
         JOIN transactions AS t ON l.transaction_id = t.id
         JOIN customers AS c ON t.customer_id = c.id
         WHERE l.status >= 0 AND l.status < 4';
+}
+include_once 'functions/connection.php';
+
 
 $stmt = $db->prepare($sql);
 $stmt->execute();
