@@ -4,7 +4,7 @@ include_once 'functions/connection.php';
 $id = $_GET['id'];
 $get_tracking_url = getHostByName(getHostName()) . dirname($_SERVER['PHP_SELF']) . '/tracking.php?id=' . $id;
 
-function getLaundryReciept(){
+function getLaundryReceipt(){
     global $db;
     global $id;
     $sql = "SELECT t.id, t.customer_id, t.user_id, t.total, l.kilo, p.price, p.name, c.fullname, p.unit
@@ -30,7 +30,7 @@ function getLaundryReciept(){
     }
 }
 
-function getItemsReciept(){
+function getItemsReceipt(){
     global $db;
     global $id;
     $sql = "SELECT e.qty, e.item_id, i.name, i.unit
@@ -115,7 +115,7 @@ foreach($result as $row){
         <table class="table table-borderless">
             <thead>
                 <tr>
-                    <th class="font-monospace text-center" style="font-size: 15px;">Laundry Reciept</th>
+                    <th class="font-monospace text-center" style="font-size: 15px;">Laundry Receipt</th>
                 </tr>
             </thead>
             <tbody class="font-monospace">
@@ -162,7 +162,7 @@ foreach($result as $row){
                 </tr>
             </thead>
             <tbody class="font-monospace">
-                <?php getLaundryReciept()?>
+                <?php getLaundryReceipt()?>
             </tbody>
         </table>
     </div>
@@ -188,7 +188,7 @@ foreach($result as $row){
                 </tr>
             </thead>
             <tbody class="font-monospace">
-                <?php getItemsReciept() ?>
+                <?php getItemsReceipt() ?>
             </tbody>
         </table>
     </div>
@@ -212,7 +212,7 @@ foreach($result as $row){
             <table class="table table-borderless">
                 <thead class="font-monospace">
                     <tr class="font-monospace">
-                        <th class="font-monospace text-center"><strong class="text-danger">**** PLEASE BRING THE RECIEPT TO CLAIM YOUR LAUNDRY ****</strong></th>
+                        <th class="font-monospace text-center"><strong class="text-danger">**** PLEASE BRING THE RECEIPT TO CLAIM YOUR LAUNDRY ****</strong></th>
                     </tr>
                 </thead>
                 <tbody>

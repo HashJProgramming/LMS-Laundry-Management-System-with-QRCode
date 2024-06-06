@@ -73,4 +73,4 @@ $stmt->bindParam(':amount', $amount);
 $stmt->execute();
 
 generate_logs('New Pending Transaction', $_SESSION['id'].' added a new pending transaction');
-header('location: ../reciept.php?id='.$transaction_id);
+header('location: ../receipt.php?id='.$transaction_id);

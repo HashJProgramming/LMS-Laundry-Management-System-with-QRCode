@@ -98,7 +98,7 @@ $customer_fullname = $info['fullname'];
                                                                                     
                                         foreach ($results as $row) {
                                             echo '<tr>';
-                                            echo '<td><a class="mx-1 text-decoration-none" target="_blank" href="reciept.php?id='.$row['id'].'&type=view"><i class="fas fa-print" style="font-size: 20px;"></i> '.$row['id'].'</a></td>';
+                                            echo '<td><a class="mx-1 text-decoration-none" target="_blank" href="receipt?id='.$row['id'].'&type=view"><i class="fas fa-print" style="font-size: 20px;"></i> '.$row['id'].'</a></td>';
                                             echo '<td><img class="rounded-circle me-2" width="30" height="30" src="assets/img/profile.png">' . $row['fullname'] . '</td>';
                                             echo '<td><img class="rounded-circle me-2" width="30" height="30" src="assets/img/profile.png">' . $row['username'] . '</td>';
                                             echo '<td>₱' . number_format($row['total'], 2) . '</td>';
